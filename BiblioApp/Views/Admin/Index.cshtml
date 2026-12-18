@@ -1,0 +1,95 @@
+﻿@{ ViewData["Title"] = "Espace Admin"; }
+
+<div class="container-fluid py-4">
+    
+    <!-- En-tête de bienvenue -->
+    <div class="p-4 mb-4 rounded-4 shadow-sm" style="background: linear-gradient(135deg, #0d6efd, #0a58ca); color: white;">
+        <div class="d-flex align-items-center">
+            <i class="bi bi-shield-check" style="font-size: 3rem; margin-right: 20px;"></i>
+            <div>
+                <h2 class="mb-1 fw-bold">Bonjour, Administrateur</h2>
+                <p class="mb-0" style="opacity: 0.9;">
+                    <i class="bi bi-person-circle me-1"></i> Connecté en tant que <strong>@User.Identity?.Name</strong>
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Menu d'administration -->
+    <h4 class="mb-4 text-secondary fw-bold"><i class="bi bi-grid-fill me-2"></i>Menu Principal</h4>
+    
+    <div class="row g-4">
+        
+        <!-- Carte 1 : Gestion des Utilisateurs -->
+        <div class="col-md-4">
+            <div class="card h-100 shadow-sm border-0 rounded-4 hover-card">
+                <div class="card-body text-center p-4">
+                    <div class="icon-box bg-primary bg-opacity-10 text-primary mx-auto mb-3 rounded-circle d-flex align-items-center justify-content-center" style="width: 80px; height: 80px;">
+                        <i class="bi bi-people-fill" style="font-size: 2.5rem;"></i>
+                    </div>
+                    <h5 class="card-title fw-bold">Utilisateurs</h5>
+                    <p class="card-text text-muted small">Gérez les comptes, attribuez des rôles et désactivez les accès.</p>
+                </div>
+                <div class="card-footer bg-transparent border-0 pb-4">
+                    <a asp-action="Utilisateurs" class="btn btn-primary w-100 fw-bold rounded-pill">
+                        Gérer les utilisateurs <i class="bi bi-arrow-right ms-1"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Carte 2 : Gestion du Stock (Livre) -->
+        <div class="col-md-4">
+            <div class="card h-100 shadow-sm border-0 rounded-4 hover-card">
+                <div class="card-body text-center p-4">
+                    <div class="icon-box bg-success bg-opacity-10 text-success mx-auto mb-3 rounded-circle d-flex align-items-center justify-content-center" style="width: 80px; height: 80px;">
+                        <i class="bi bi-box-seam-fill" style="font-size: 2.5rem;"></i>
+                    </div>
+                    <h5 class="card-title fw-bold">Gestion du Stock</h5>
+                    <p class="card-text text-muted small">Ajoutez, modifiez ou supprimez des livres. Mettez à jour les exemplaires.</p>
+                </div>
+                <div class="card-footer bg-transparent border-0 pb-4">
+                    <a asp-controller="Bibliothecaire" asp-action="Index" class="btn btn-success w-100 fw-bold rounded-pill">
+                        Gérer l'inventaire <i class="bi bi-arrow-right ms-1"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Carte 3 : Gestion des Emprunts -->
+        <div class="col-md-4">
+            <div class="card h-100 shadow-sm border-0 rounded-4 hover-card">
+                <div class="card-body text-center p-4">
+                    <div class="icon-box bg-info bg-opacity-10 text-info mx-auto mb-3 rounded-circle d-flex align-items-center justify-content-center" style="width: 80px; height: 80px;">
+                        <i class="bi bi-journal-arrow-up" style="font-size: 2.5rem;"></i>
+                    </div>
+                    <h5 class="card-title fw-bold">Emprunts</h5>
+                    <p class="card-text text-muted small">Enregistrez des emprunts et vérifiez la disponibilité des ouvrages.</p>
+                </div>
+                <div class="card-footer bg-transparent border-0 pb-4">
+                    <a asp-controller="Bibliothecaire" asp-action="Emprunts" class="btn btn-info text-white w-100 fw-bold rounded-pill">
+                        Voir les emprunts <i class="bi bi-arrow-right ms-1"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<!-- Style pour l'effet de survol -->
+<style>
+    .hover-card {
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .hover-card:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 15px 30px rgba(0,0,0,0.1) !important;
+    }
+    .icon-box {
+        transition: transform 0.3s ease;
+    }
+    .hover-card:hover .icon-box {
+        transform: scale(1.1);
+    }
+</style>

@@ -1,0 +1,73 @@
+﻿@{
+    ViewData["Title"] = "Accueil";
+}
+
+<div class="container-fluid py-5">
+    <!-- Section Hero (Bienvenue) -->
+    <div class="p-5 mb-5 rounded-4 shadow-lg text-white" style="background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);">
+        <div class="container-fluid py-5 text-center">
+            <i class="bi bi-book-half display-1 mb-3 text-warning"></i>
+            <h1 class="display-4 fw-bold">Bienvenue sur BiblioApp</h1>
+            <p class="lead fs-4 mt-3 mb-4">Votre bibliothèque municipale, désormais accessible en un clic.</p>
+            
+            <div class="d-flex justify-content-center gap-3 mt-4">
+                <a asp-controller="Livres" asp-action="Index" class="btn btn-warning btn-lg fw-bold text-dark px-4 rounded-pill shadow">
+                    <i class="bi bi-search me-2"></i> Consulter le catalogue
+                </a>
+                @if (User.Identity?.IsAuthenticated != true)
+                {
+                    <a asp-controller="Account" asp-action="Login" class="btn btn-outline-light btn-lg px-4 rounded-pill">
+                        <i class="bi bi-box-arrow-in-right me-2"></i> Se connecter
+                    </a>
+                }
+            </div>
+        </div>
+    </div>
+
+    <!-- Section Fonctionnalités -->
+    <div class="row g-4 text-center mb-5">
+        <div class="col-md-4">
+            <div class="card h-100 border-0 shadow-sm rounded-4 p-3">
+                <div class="card-body">
+                    <div class="bg-primary bg-opacity-10 text-primary rounded-circle d-inline-flex align-items-center justify-content-center mb-3" style="width: 70px; height: 70px;">
+                        <i class="bi bi-book fs-2"></i>
+                    </div>
+                    <h5 class="fw-bold">Large Catalogue</h5>
+                    <p class="text-muted">Découvrez des centaines d'ouvrages disponibles à l'emprunt.</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card h-100 border-0 shadow-sm rounded-4 p-3">
+                <div class="card-body">
+                    <div class="bg-success bg-opacity-10 text-success rounded-circle d-inline-flex align-items-center justify-content-center mb-3" style="width: 70px; height: 70px;">
+                        <i class="bi bi-lightning-charge fs-2"></i>
+                    </div>
+                    <h5 class="fw-bold">Emprunt Rapide</h5>
+                    <p class="text-muted">Enregistrez vos emprunts en quelques secondes auprès du bibliothécaire.</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card h-100 border-0 shadow-sm rounded-4 p-3">
+                <div class="card-body">
+                    <div class="bg-info bg-opacity-10 text-info rounded-circle d-inline-flex align-items-center justify-content-center mb-3" style="width: 70px; height: 70px;">
+                        <i class="bi bi-shield-check fs-2"></i>
+                    </div>
+                    <h5 class="fw-bold">Sécurisé</h5>
+                    <p class="text-muted">Vos données et vos emprunts sont protégés par un système d'authentification robuste.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Section Appel à l'action -->
+    @if (User.Identity?.IsAuthenticated != true)
+    {
+        <div class="text-center p-4 bg-white rounded-4 shadow-sm mb-4">
+            <h4 class="fw-bold">Prêt à commencer ?</h4>
+            <p class="text-muted">Connectez-vous pour accéder à votre espace membre et emprunter des livres.</p>
+            <a asp-controller="Account" asp-action="Login" class="btn btn-primary px-5 rounded-pill fw-bold">Se connecter maintenant</a>
+        </div>
+    }
+</div>

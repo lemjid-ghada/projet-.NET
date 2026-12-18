@@ -1,0 +1,72 @@
+﻿@model BiblioApp.Models.Livre
+@{ ViewData["Title"] = "Détails du livre"; }
+
+<div class="container-fluid py-4 d-flex justify-content-center">
+    <div class="col-lg-7 col-md-9">
+        
+        <!-- Carte de détails -->
+        <div class="card shadow-lg border-0 rounded-4 overflow-hidden">
+            
+            <!-- En-tête de la carte -->
+            <div class="card-header bg-gradient bg-primary text-white py-4 px-4">
+                <h2 class="fw-bold mb-0"><i class="bi bi-book-half me-2"></i>@Model.Titre</h2>
+                <p class="mb-0 mt-1 opacity-75"><i class="bi bi-person-fill me-1"></i>@Model.Auteur</p>
+            </div>
+            
+            <div class="card-body p-4">
+                
+                <!-- Informations détaillées -->
+                <div class="row g-4 mb-4">
+                    <div class="col-md-6">
+                        <div class="p-3 bg-light rounded-3 border-start border-4 border-primary">
+                            <small class="text-muted text-uppercase fw-bold">Année de publication</small>
+                            <p class="fs-5 mb-0 fw-semibold text-dark">@Model.AnneePublication</p>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="p-3 bg-light rounded-3 border-start border-4 border-info">
+                            <small class="text-muted text-uppercase fw-bold">ISBN</small>
+                            <p class="fs-5 mb-0 fw-semibold text-dark">@(string.IsNullOrEmpty(Model.ISBN) ? "Non renseigné" : Model.ISBN)</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Statut de disponibilité -->
+                <div class="d-flex align-items-center p-3 mb-4 rounded-3 @(Model.Disponible && Model.NombreDisponibles > 0 ? "bg-success bg-opacity-10" : "bg-danger bg-opacity-10")">
+                    <div class="me-3">
+                        @if (Model.Disponible && Model.NombreDisponibles > 0)
+                        {
+                            <i class="bi bi-check-circle-fill fs-1 text-success"></i>
+                        }
+                        else
+                        {
+                            <i class="bi bi-x-circle-fill fs-1 text-danger"></i>
+                        }
+                    </div>
+                    <div>
+                        <h5 class="mb-0 fw-bold @(Model.Disponible && Model.NombreDisponibles > 0 ? "text-success" : "text-danger")">
+                            @(Model.Disponible && Model.NombreDisponibles > 0 ? "Disponible" : "Indisponible")
+                        </h5>
+                        <p class="mb-0 text-muted">
+                            @if (Model.Disponible && Model.NombreDisponibles > 0)
+                            {
+                                <span>Il reste <strong>@Model.NombreDisponibles</strong> exemplaire(s) sur @Model.NombreExemplaires.</span>
+                            }
+                            else
+                            {
+                                <span>Tous les exemplaires sont actuellement empruntés.</span>
+                            }
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Bouton Retour -->
+                <div class="d-flex justify-content-end border-top pt-3">
+                    <a asp-action="Index" class="btn btn-outline-secondary rounded-pill px-4">
+                        <i class="bi bi-arrow-left me-2"></i> Retour au catalogue
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

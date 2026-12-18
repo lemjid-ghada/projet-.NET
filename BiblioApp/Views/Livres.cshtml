@@ -1,0 +1,48 @@
+﻿@model IEnumerable<BiblioApp.Models.Livre>
+@{
+    ViewData["Title"] = "Catalogue";
+}
+<h2>Catalogue</h2>
+
+@if (User.IsInRole("Admin"))
+{
+    <p><a asp-action="Create" class="btn btn-primary">+ Nouveau livre</a></p>
+}
+
+<form method="get" class="mb-3 d-flex">
+    <input type="text" name="recherche" class="form-control me-2" placeholder="Rechercher titre ou auteur…" />
+    <button class="btn btn-outline-secondary">Rechercher</button>
+</form>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Titre</th>
+            <th>Auteur</th>
+            <th>Année</th>
+            <th>Disponible</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var l in Model)
+        {
+            <tr>
+                <td>@l.Titre</td>
+                <td>@l.Auteur</td>
+                <td>@l.AnneePublication</td>
+                <td>@(l.Disponible ? "Oui" : "Non")</td>
+                <td>
+                    <a asp-action="Details" asp-route-id="@l.Id">Détails</a>
+                    @if (User.IsInRole("Admin"))
+                    {
+                        <text> | </text>
+                        <a asp-action="Edit" asp-route-id="@l.Id">Modifier</a>
+                        <text> | </text>
+                        <a asp-action="Delete" asp-route-id="@l.Id">Supprimer</a>
+                    }
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

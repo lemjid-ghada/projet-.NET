@@ -1,0 +1,84 @@
+/* --- STYLE GLOBAL --- */
+body {
+    background-color: #f4f6f9; /* Gris très clair, reposant pour les yeux */
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* --- CARTES (CARDS) --- */
+.card {
+    border: none;
+    border-radius: 12px;
+    transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+}
+
+    .card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 20px rgba(0,0,0,0.1) !important;
+    }
+
+.card-header {
+    border-radius: 12px 12px 0 0 !important;
+    font-weight: 600;
+}
+
+/* --- TABLEAUX --- */
+.table {
+    background-color: white;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+    .table thead {
+        font-size: 0.85rem;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+    }
+
+.table-hover tbody tr:hover {
+    background-color: #f1f3f5;
+}
+
+/* --- BOUTONS --- */
+.btn {
+    border-radius: 8px;
+    font-weight: 500;
+    padding: 0.5rem 1rem;
+}
+
+.btn-primary, .btn-success, .btn-danger, .btn-info {
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+
+/* --- FORMULAIRES --- */
+.form-control, .form-select {
+    border-radius: 8px;
+    border: 1px solid #ced4da;
+    padding: 0.6rem 1rem;
+}
+
+    .form-control:focus, .form-select:focus {
+        box-shadow: 0 0 0 0.25rem rgba(13, 110, 253, 0.15);
+        border-color: #86b7fe;
+    }
+
+/* --- SIDEBAR & NAVBAR --- */
+#sidebar-wrapper {
+    box-shadow: 4px 0 10px rgba(0,0,0,0.05);
+    z-index: 100;
+}
+
+.sidebar-link {
+    border-radius: 0 20px 20px 0; /* Arrondi à droite */
+    margin-right: 15px;
+    transition: all 0.2s;
+}
+
+    .sidebar-link:hover {
+        padding-left: 25px; /* Petit effet de glissement */
+        background-color: #4b5563;
+    }
+
+.navbar {
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    z-index: 101;
+}

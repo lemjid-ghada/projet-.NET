@@ -1,0 +1,75 @@
+﻿@model BiblioApp.Models.Livre
+@{ ViewData["Title"] = "Ajouter un livre"; }
+
+<div class="container-fluid py-4 d-flex justify-content-center">
+    <div class="col-lg-8 col-md-10">
+        
+        <!-- En-tête -->
+        <div class="mb-4">
+            <h2 class="fw-bold text-primary"><i class="bi bi-book-half me-2"></i>Ajouter un nouveau livre</h2>
+            <p class="text-muted">Remplissez les informations de l'ouvrage à ajouter au catalogue.</p>
+        </div>
+
+        <!-- Carte du formulaire -->
+        <div class="card shadow-lg border-0 rounded-4">
+            <div class="card-header bg-gradient bg-primary text-white rounded-top-4 py-3">
+                <h5 class="mb-0 fw-semibold"><i class="bi bi-journal-plus me-2"></i>Informations du livre</h5>
+            </div>
+            
+            <div class="card-body p-4">
+                <form asp-action="Create" method="post">
+                    
+                    <div asp-validation-summary="ModelOnly" class="alert alert-danger mb-4"></div>
+
+                    <!-- Titre -->
+                    <div class="mb-4">
+                        <label asp-for="Titre" class="form-label fw-bold text-secondary">Titre du livre</label>
+                        <div class="input-group input-group-lg shadow-sm">
+                            <span class="input-group-text bg-light text-primary"><i class="bi bi-type"></i></span>
+                            <input asp-for="Titre" class="form-control border-start-0" placeholder="Ex: Le Petit Prince" />
+                        </div>
+                        <span asp-validation-for="Titre" class="text-danger small fw-bold"></span>
+                    </div>
+
+                    <!-- Auteur -->
+                    <div class="mb-4">
+                        <label asp-for="Auteur" class="form-label fw-bold text-secondary">Auteur</label>
+                        <div class="input-group input-group-lg shadow-sm">
+                            <span class="input-group-text bg-light text-primary"><i class="bi bi-person-fill"></i></span>
+                            <input asp-for="Auteur" class="form-control border-start-0" placeholder="Ex: Antoine de Saint-Exupéry" />
+                        </div>
+                        <span asp-validation-for="Auteur" class="text-danger small fw-bold"></span>
+                    </div>
+
+                    <!-- Année de publication -->
+                    <div class="mb-4">
+                        <label asp-for="AnneePublication" class="form-label fw-bold text-secondary">Année de publication</label>
+                        <div class="input-group input-group-lg shadow-sm">
+                            <span class="input-group-text bg-light text-primary"><i class="bi bi-calendar3"></i></span>
+                            <input asp-for="AnneePublication" class="form-control border-start-0" placeholder="Ex: 1943" />
+                        </div>
+                        <span asp-validation-for="AnneePublication" class="text-danger small fw-bold"></span>
+                    </div>
+
+                    <!-- Disponibilité (Checkbox stylisée) -->
+                    <div class="mb-4 p-3 bg-light rounded-3">
+                        <div class="form-check form-switch fs-5">
+                            <input asp-for="Disponible" class="form-check-input" role="switch" />
+                            <label asp-for="Disponible" class="form-check-label fw-bold text-secondary ms-2"></label>
+                        </div>
+                    </div>
+
+                    <!-- Boutons -->
+                    <div class="d-flex justify-content-end gap-3 mt-4 pt-3 border-top">
+                        <a asp-action="Index" class="btn btn-light border shadow-sm px-4">
+                            <i class="bi bi-x-circle me-1"></i> Annuler
+                        </a>
+                        <button type="submit" class="btn btn-primary shadow-sm px-4 fw-bold">
+                            <i class="bi bi-save me-1"></i> Enregistrer le livre
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,105 @@
+﻿<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - BiblioApp</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <!-- Icônes Bootstrap -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+</head>
+<body>
+    <!-- Navbar supérieure -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark px-4">
+        <a class="navbar-brand fw-bold" asp-controller="Home" asp-action="Index">
+            <i class="bi bi-book-half text-warning"></i> BiblioApp
+        </a>
+
+        <ul class="navbar-nav ms-auto flex-row align-items-center">
+            @if (User.Identity?.IsAuthenticated == true)
+            {
+                <li class="nav-item me-3 text-white">
+                    <i class="bi bi-person-circle"></i> <strong>@User.Identity.Name</strong>
+                </li>
+                <li class="nav-item">
+                    <form asp-controller="Account" asp-action="Logout" method="post" class="m-0">
+                        <button type="submit" class="btn btn-outline-danger btn-sm">
+                            <i class="bi bi-box-arrow-right"></i> Déconnexion
+                        </button>
+                    </form>
+                </li>
+            }
+            else
+            {
+                <li class="nav-item">
+                    <a class="btn btn-warning btn-sm fw-bold text-dark" asp-controller="Account" asp-action="Login">
+                        <i class="bi bi-box-arrow-in-right"></i> Connexion
+                    </a>
+                </li>
+            }
+        </ul>
+    </nav>
+
+    <!-- Wrapper principal -->
+    <div class="d-flex" id="wrapper">
+
+        <!-- Sidebar -->
+        <div id="sidebar-wrapper" class="bg-dark text-white" style="min-width: 250px; min-height: 100vh;">
+            <div class="pt-4 pb-2 px-3">
+                <h6 class="text-uppercase text-muted fw-bold small">Navigation</h6>
+            </div>
+
+            <a asp-controller="Livres" asp-action="Index" class="sidebar-link text-decoration-none text-light d-block py-2 px-3 mb-1">
+                <i class="bi bi-grid-3x3-gap-fill me-2"></i> Catalogue public
+            </a>
+
+            @if (User.IsInRole("Admin"))
+            {
+                <div class="pt-3 pb-1 px-3">
+                    <h6 class="text-uppercase text-muted fw-bold small">Administration</h6>
+                </div>
+                <a asp-controller="Admin" asp-action="Index" class="sidebar-link text-decoration-none text-light d-block py-2 px-3 mb-1">
+                    <i class="bi bi-speedometer2 me-2"></i> Tableau de bord
+                </a>
+                <a asp-controller="Admin" asp-action="Utilisateurs" class="sidebar-link text-decoration-none text-light d-block py-2 px-3 mb-1">
+                    <i class="bi bi-people-fill me-2"></i> Utilisateurs
+                </a>
+            }
+
+            @if (User.IsInRole("Bibliothecaire") || User.IsInRole("Admin"))
+            {
+                <div class="pt-3 pb-1 px-3">
+                    <h6 class="text-uppercase text-muted fw-bold small">Bibliothèque</h6>
+                </div>
+                <a asp-controller="Bibliothecaire" asp-action="Index" class="sidebar-link text-decoration-none text-light d-block py-2 px-3 mb-1">
+                    <i class="bi bi-box-seam me-2"></i> Inventaire
+                </a>
+                <a asp-controller="Bibliothecaire" asp-action="Emprunts" class="sidebar-link text-decoration-none text-light d-block py-2 px-3 mb-1">
+                    <i class="bi bi-arrow-left-right me-2"></i> Emprunts
+                </a>
+            }
+
+            @if (User.IsInRole("Membre"))
+            {
+                <div class="pt-3 pb-1 px-3">
+                    <h6 class="text-uppercase text-muted fw-bold small">Mon Espace</h6>
+                </div>
+                <a asp-controller="Membre" asp-action="Index" class="sidebar-link text-decoration-none text-light d-block py-2 px-3 mb-1">
+                    <i class="bi bi-book me-2"></i> Mes livres
+                </a>
+            }
+        </div>
+
+        <!-- Contenu Principal -->
+        <div class="w-100 p-4">
+            @RenderBody()
+        </div>
+    </div>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

@@ -1,0 +1,88 @@
+﻿@model IEnumerable<BiblioApp.Models.Livre>
+@{ ViewData["Title"] = "Gestion des Emprunts"; }
+
+<div class="container-fluid py-4">
+    
+    <!-- En-tête -->
+    <div class="d-flex flex-wrap justify-content-between align-items-center mb-4 gap-2">
+        <div>
+            <h2 class="fw-bold text-primary mb-0"><i class="bi bi-journal-arrow-up me-2"></i>Gestion des Emprunts</h2>
+            <p class="text-muted small mb-0">Sélectionnez un livre pour enregistrer un prêt.</p>
+        </div>
+        <a asp-action="Index" class="btn btn-outline-secondary rounded-pill px-4 shadow-sm">
+            <i class="bi bi-arrow-left me-2"></i> Retour à l'inventaire
+        </a>
+    </div>
+
+    <!-- Messages de succès / erreur -->
+    @if (TempData["Succes"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show shadow-sm" role="alert">
+            <i class="bi bi-check-circle-fill me-2"></i> @TempData["Succes"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    }
+    @if (TempData["Erreur"] != null)
+    {
+        <div class="alert alert-danger alert-dismissible fade show shadow-sm" role="alert">
+            <i class="bi bi-exclamation-triangle-fill me-2"></i> @TempData["Erreur"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    }
+
+    <!-- Tableau des emprunts -->
+    <div class="card shadow-sm border-0 rounded-4 overflow-hidden">
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead class="bg-light">
+                    <tr>
+                        <th class="ps-4 py-3 text-secondary text-uppercase small fw-bold">Livre</th>
+                        <th class="py-3 text-secondary text-uppercase small fw-bold">Auteur</th>
+                        <th class="py-3 text-secondary text-uppercase small fw-bold">Disponibilité</th>
+                        <th class="py-3 text-end pe-4 text-secondary text-uppercase small fw-bold">Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var livre in Model)
+                    {
+                        <tr>
+                            <td class="ps-4">
+                                <div class="d-flex align-items-center">
+                                    <div class="bg-primary bg-opacity-10 text-primary rounded-circle d-flex align-items-center justify-content-center me-3" style="width: 40px; height: 40px;">
+                                        <i class="bi bi-book"></i>
+                                    </div>
+                                    <span class="fw-semibold text-dark">@livre.Titre</span>
+                                </div>
+                            </td>
+                            <td class="text-muted">@livre.Auteur</td>
+                            <td>
+                                @if (livre.NombreDisponibles > 0)
+                                {
+                                    <span class="badge bg-success bg-opacity-10 text-success border border-success-subtle px-3 py-2 rounded-pill">
+                                        <i class="bi bi-check-circle-fill me-1"></i> @livre.NombreDisponibles dispo.
+                                    </span>
+                                }
+                                else
+                                {
+                                    <span class="badge bg-danger bg-opacity-10 text-danger border border-danger-subtle px-3 py-2 rounded-pill">
+                                        <i class="bi bi-x-circle-fill me-1"></i> Épuisé
+                                    </span>
+                                }
+                            </td>
+                            <td class="text-end pe-4">
+                                <form asp-action="Emprunter" method="post" class="d-inline">
+                                    <input type="hidden" name="id" value="@livre.Id" />
+                                    <button type="submit" class="btn btn-sm btn-primary rounded-pill px-3 fw-bold shadow-sm" 
+                                            @(livre.NombreDisponibles == 0 ? "disabled" : "")>
+                                        <i class="bi bi-box-arrow-up-right me-1"></i> Emprunter
+                                    </button>
+                                </form>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+</div>

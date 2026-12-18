@@ -1,0 +1,103 @@
+﻿@model BiblioApp.Models.Livre
+@{ ViewData["Title"] = "Modifier un livre"; }
+
+<div class="container-fluid py-4 d-flex justify-content-center">
+    <div class="col-lg-8 col-md-10">
+        
+        <!-- En-tête -->
+        <div class="mb-4">
+            <h2 class="fw-bold text-warning"><i class="bi bi-pencil-square me-2"></i>Modifier le livre</h2>
+            <p class="text-muted">Mettez à jour les informations de l'ouvrage sélectionné.</p>
+        </div>
+
+        <!-- Carte du formulaire -->
+        <div class="card shadow-lg border-0 rounded-4">
+            <div class="card-header bg-gradient bg-warning text-dark rounded-top-4 py-3">
+                <h5 class="mb-0 fw-semibold"><i class="bi bi-journal-text me-2"></i>Informations à modifier</h5>
+            </div>
+            
+            <div class="card-body p-4">
+                <form asp-action="Edit" method="post">
+                    <!-- Champ caché pour l'ID -->
+                    <input type="hidden" asp-for="Id" />
+
+                    <!-- Erreurs globales -->
+                    <div asp-validation-summary="ModelOnly" class="alert alert-danger mb-4"></div>
+
+                    <!-- Ligne 1 : Titre -->
+                    <div class="mb-4">
+                        <label asp-for="Titre" class="form-label fw-bold text-secondary">Titre du livre</label>
+                        <div class="input-group input-group-lg shadow-sm">
+                            <span class="input-group-text bg-light text-warning"><i class="bi bi-type"></i></span>
+                            <input asp-for="Titre" class="form-control border-start-0" />
+                        </div>
+                        <span asp-validation-for="Titre" class="text-danger small fw-bold"></span>
+                    </div>
+
+                    <!-- Ligne 2 : Auteur -->
+                    <div class="mb-4">
+                        <label asp-for="Auteur" class="form-label fw-bold text-secondary">Auteur</label>
+                        <div class="input-group input-group-lg shadow-sm">
+                            <span class="input-group-text bg-light text-warning"><i class="bi bi-person-fill"></i></span>
+                            <input asp-for="Auteur" class="form-control border-start-0" />
+                        </div>
+                        <span asp-validation-for="Auteur" class="text-danger small fw-bold"></span>
+                    </div>
+
+                    <!-- Ligne 3 : ISBN et Année -->
+                    <div class="row mb-4">
+                        <div class="col-md-6">
+                            <label asp-for="ISBN" class="form-label fw-bold text-secondary">ISBN</label>
+                            <div class="input-group input-group-lg shadow-sm">
+                                <span class="input-group-text bg-light text-warning"><i class="bi bi-upc-scan"></i></span>
+                                <input asp-for="ISBN" class="form-control border-start-0" />
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <label asp-for="AnneePublication" class="form-label fw-bold text-secondary">Année de publication</label>
+                            <div class="input-group input-group-lg shadow-sm">
+                                <span class="input-group-text bg-light text-warning"><i class="bi bi-calendar3"></i></span>
+                                <input asp-for="AnneePublication" class="form-control border-start-0" />
+                            </div>
+                            <span asp-validation-for="AnneePublication" class="text-danger small fw-bold"></span>
+                        </div>
+                    </div>
+
+                    <!-- Ligne 4 : Exemplaires -->
+                    <div class="row mb-4">
+                        <div class="col-md-6">
+                            <label asp-for="NombreExemplaires" class="form-label fw-bold text-secondary">Nombre total d'exemplaires</label>
+                            <div class="input-group input-group-lg shadow-sm">
+                                <span class="input-group-text bg-light text-warning"><i class="bi bi-boxes"></i></span>
+                                <input asp-for="NombreExemplaires" class="form-control border-start-0" />
+                            </div>
+                            <span asp-validation-for="NombreExemplaires" class="text-danger small fw-bold"></span>
+                        </div>
+                        <div class="col-md-6">
+                            <label asp-for="NombreDisponibles" class="form-label fw-bold text-secondary">Exemplaires disponibles</label>
+                            <div class="input-group input-group-lg shadow-sm">
+                                <span class="input-group-text bg-light text-warning"><i class="bi bi-check2-square"></i></span>
+                                <input asp-for="NombreDisponibles" class="form-control border-start-0" />
+                            </div>
+                            <span asp-validation-for="NombreDisponibles" class="text-danger small fw-bold"></span>
+                        </div>
+                    </div>
+
+                    <div class="alert alert-warning py-2 px-3 small">
+                        <i class="bi bi-exclamation-circle-fill me-2"></i>Rappel : les exemplaires disponibles ne peuvent pas dépasser le nombre total.
+                    </div>
+
+                    <!-- Boutons d'action -->
+                    <div class="d-flex justify-content-end gap-3 mt-4 pt-3 border-top">
+                        <a asp-action="Index" class="btn btn-light border shadow-sm px-4">
+                            <i class="bi bi-x-circle me-1"></i> Annuler
+                        </a>
+                        <button type="submit" class="btn btn-warning text-dark fw-bold shadow-sm px-4">
+                            <i class="bi bi-save me-1"></i> Mettre à jour
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

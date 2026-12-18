@@ -1,0 +1,99 @@
+﻿@model IEnumerable<BiblioApp.Models.Livre>
+@{ ViewData["Title"] = "Catalogue"; }
+
+<div class="container-fluid py-4">
+    
+    <!-- En-tête avec barre de recherche -->
+    <div class="d-flex flex-wrap justify-content-between align-items-center mb-4 gap-3">
+        <div>
+            <h2 class="fw-bold text-primary mb-0"><i class="bi bi-book me-2"></i>Notre Catalogue</h2>
+            <p class="text-muted small mb-0">Découvrez tous les ouvrages disponibles dans notre bibliothèque.</p>
+        </div>
+        
+        <div class="d-flex gap-2 w-100 w-md-auto">
+            <form method="get" class="d-flex w-100">
+                <div class="input-group">
+                    <span class="input-group-text bg-white border-end-0"><i class="bi bi-search text-muted"></i></span>
+                    <input type="text" name="recherche" class="form-control border-start-0" placeholder="Rechercher un titre, un auteur..." />
+                    <button class="btn btn-outline-primary" type="submit">Rechercher</button>
+                </div>
+            </form>
+            
+            @if (User.IsInRole("Admin"))
+            {
+                <a asp-action="Create" class="btn btn-success fw-bold rounded-pill px-4 shadow-sm text-nowrap">
+                    <i class="bi bi-plus-lg me-1"></i> Nouveau
+                </a>
+            }
+        </div>
+    </div>
+
+    <!-- Grille de livres -->
+    <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 row-cols-xl-4 g-4">
+        @foreach (var l in Model)
+        {
+            <div class="col">
+                <div class="card h-100 shadow-sm border-0 rounded-4 hover-card">
+                    <!-- En-tête avec la disponibilité -->
+                    <div class="card-header border-0 bg-transparent pt-3 pb-0 d-flex justify-content-between align-items-center">
+                        @if (l.Disponible)
+                        {
+                            <span class="badge bg-success bg-opacity-10 text-success border border-success-subtle px-3 py-2 rounded-pill">
+                                <i class="bi bi-check-circle-fill me-1"></i> Disponible
+                            </span>
+                        }
+                        else
+                        {
+                            <span class="badge bg-danger bg-opacity-10 text-danger border border-danger-subtle px-3 py-2 rounded-pill">
+                                <i class="bi bi-x-circle-fill me-1"></i> Épuisé
+                            </span>
+                        }
+                        
+                        @if (User.IsInRole("Admin"))
+                        {
+                            <div class="dropdown">
+                                <button class="btn btn-sm btn-light rounded-circle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                    <i class="bi bi-three-dots-vertical"></i>
+                                </button>
+                                <ul class="dropdown-menu dropdown-menu-end shadow-sm border-0">
+                                    <li><a class="dropdown-item" asp-action="Edit" asp-route-id="@l.Id"><i class="bi bi-pencil me-2 text-warning"></i> Modifier</a></li>
+                                    <li><a class="dropdown-item text-danger" asp-action="Delete" asp-route-id="@l.Id"><i class="bi bi-trash me-2"></i> Supprimer</a></li>
+                                </ul>
+                            </div>
+                        }
+                    </div>
+
+                    <!-- Corps de la carte -->
+                    <div class="card-body text-center pt-2">
+                        <!-- Icône décorative -->
+                        <div class="bg-primary bg-opacity-10 text-primary rounded-circle d-inline-flex align-items-center justify-content-center mb-3" style="width: 70px; height: 70px;">
+                            <i class="bi bi-book-half fs-2"></i>
+                        </div>
+                        
+                        <h5 class="card-title fw-bold text-dark text-truncate" title="@l.Titre">@l.Titre</h5>
+                        <p class="text-muted small mb-2"><i class="bi bi-person-fill me-1"></i>@l.Auteur</p>
+                        <p class="text-muted small"><i class="bi bi-calendar3 me-1"></i>@l.AnneePublication</p>
+                    </div>
+
+                    <!-- Pied de la carte avec le bouton -->
+                    <div class="card-footer border-0 bg-transparent pb-4 text-center">
+                        <a asp-action="Details" asp-route-id="@l.Id" class="btn btn-outline-primary rounded-pill px-4 w-75">
+                            Voir les détails
+                        </a>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+</div>
+
+<!-- Style pour l'effet de survol -->
+<style>
+    .hover-card {
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .hover-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 15px 30px rgba(0,0,0,0.1) !important;
+    }
+</style>
